@@ -18,15 +18,22 @@ class NoteskinMeta {
 }
 
 class NoteStyling {
+	public static inline final FALLBACK_KEY:String = "<FALLBACK>"; // you see, file paths can't have <>
+
 	public function getStyle(style:String, ?force:Bool = false) {
 		return (Settings.data.noteSkinStyle == "default" || force) ? style : Settings.data.noteSkinStyle;
 	}
 
 	public static function getSkinAndStyle(key:String, style:String, ?force:Bool) {
+		if (key == FALLBACK_KEY)
+			return Noteskin.get("_fallbackNoteskin", 4, Nevermore.settings.luminize);
 		return Noteskin.get('skins/' + key + '/' + style, 4, Nevermore.settings.luminize);
 	}
 
 	public static function findRelativeStyle(skin:Noteskin, style:String, ?force:Bool) {
+		if (skin.loadKey == "_fallbackNoteskin") // it's the fallback, don't.
+			return skin;
+
 		var newKey = Path.join([skin.loadKey, "..", style]);
 		if (newKey == skin.loadKey)
 			return skin;
@@ -64,6 +71,16 @@ class NoteStyling {
 	}
 
 	public static function getSkinMeta(key:String):NoteskinMeta {
+		if (key == FALLBACK_KEY) {
+			return {
+				key: FALLBACK_KEY,
+				name: "NeverFallback",
+				styleKeys: [""],
+				styleNames: ["" => "Normal"],
+				colors: [for (i in 1...10) [for (c in 0...i) 0xFF808080]]
+			};
+		}
+
 		final defaultColors = [
 			[0xFF13FA06], // 1
 			[0xFFC24C99, 0xFFF93A40], // 2
@@ -116,6 +133,8 @@ class NoteStyling {
 				map.set(path, getSkinMeta(path));
 		}
 		
+		map.set(FALLBACK_KEY, getSkinMeta(FALLBACK_KEY));
+
 		return map;
     }
 }
