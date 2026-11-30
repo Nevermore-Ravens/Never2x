@@ -234,6 +234,8 @@ class Character extends FunkinSprite {
 	//unless we want to make use of complex lighting
 	//rn i'm still really disgusted and don't have the energy to code a lot...
 	private function drawReflection():Void {
+		var scaleMult = scale.y / _file.scale;
+		
 		// Save original properties
 		originalAlpha = alpha;
 		offsetY = frameOffset.y;
@@ -244,7 +246,7 @@ class Character extends FunkinSprite {
 		//scale.y = -scale.y;
 		//let's see if flipY works better
 		flipY = !flipY;
-		y += height - reflectionY;
+		y += (height - reflectionY) * scaleMult;
 	
 		// Draw the reflection
 		super.draw();
@@ -253,7 +255,7 @@ class Character extends FunkinSprite {
 		alpha = originalAlpha;
 		frameOffset.y = offsetY;
 		flipY = !flipY; //yup, it does
-		y -= height - reflectionY;
+		y -= (height - reflectionY) * scaleMult;
 		
 	}
 }
