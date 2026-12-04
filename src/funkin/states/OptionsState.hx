@@ -146,20 +146,7 @@ class OptionsState extends FunkinState {
 			{
 				var opt = new Option('language', 'language_desc', "language", ListOption(Languages.getIDs(), true));
 				opt.formatListOption = function(item:String, translated:Bool) {
-					var name:String = Languages.getByID(item).name;
-
-					// if the currently used language is english
-					// scrap translating
-					if (Languages.current.id == Settings.default_data.language) {
-						return name; 
-					}
-
-					// if the current item is the language we're using
-					// use the native name for that language
-					if (item == Languages.current.id) return getText(item);
-
-					// otherwise display both
-					return getText(item) + ' - ' + name;
+					return getText(item) + ' [' + item + ']';
 				}
 				opt.onChange = function(val:String) {
 					Languages.change(val);
