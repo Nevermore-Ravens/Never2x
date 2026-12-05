@@ -26,14 +26,11 @@ class NoteStyling {
 
 	public static function getSkinAndStyle(key:String, style:String, ?force:Bool) {
 		if (key == FALLBACK_KEY)
-			return Noteskin.get("_fallbackNoteskin", 4, Nevermore.settings.luminize);
+			return Noteskin.get("_fallbackNoteskin/" + style, 4);
 		return Noteskin.get('skins/' + key + '/' + style, 4, Nevermore.settings.luminize);
 	}
 
 	public static function findRelativeStyle(skin:Noteskin, style:String, ?force:Bool) {
-		if (skin.loadKey == "_fallbackNoteskin") // it's the fallback, don't.
-			return skin;
-
 		var newKey = Path.join([skin.loadKey, "..", style]);
 		if (newKey == skin.loadKey)
 			return skin;
@@ -75,8 +72,8 @@ class NoteStyling {
 			return {
 				key: FALLBACK_KEY,
 				name: "NeverFallback",
-				styleKeys: [""],
-				styleNames: ["" => "Normal"],
+				styleKeys: ["arrow", "circle", "bar"],
+				styleNames: ["arrow" => "Arrows", "circle" => "Circles", "bar" => "Bars"],
 				colors: [for (i in 1...10) [for (c in 0...i) 0xFF808080]]
 			};
 		}
