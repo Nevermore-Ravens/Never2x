@@ -87,6 +87,8 @@ class PlayState extends FunkinState {
 	var scripts:ScriptList;
 
 	override function create():Void {
+		PauseMenu.openCount = 0;
+
 		signals = new GameSignals();
 
 		FlxG.cameras.reset(camGame = new FlxCamera());

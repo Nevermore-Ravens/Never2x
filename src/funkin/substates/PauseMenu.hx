@@ -46,7 +46,7 @@ class PauseMenu extends flixel.FlxSubState {
 
 		if (Settings.data.pauseType != 'Unlimited') {
 			openCount++;
-			if (openCount > 3 || Settings.data.pauseType == 'Disabled') options.remove('resume');
+			if (openCount > 3 || Settings.data.pauseType == 'Off') options.remove('resume');
 		}
 
 		if (musicPath != 'Off') {

@@ -99,6 +99,7 @@ class OptionsState extends FunkinState {
 			},
 			new Option('ghost_tapping', 'ghost_tapping_desc', "ghostTapping", BoolOption),
 			new Option('can_reset', 'can_reset_desc', "canReset", BoolOption),
+			new Option("pause_type", "pause_type_desc", "pauseType", ListOption(['Unlimited', 'Limited', 'Off'], true, true)),
 			//new Option('acc_type', 'acc_type_desc', "accuracyType", ListOption(["Simple", "Complex"]))
 			//i'm gonna be honest, all complex acc does is make ranking inconsistent, given how we have
 			//standardized score based on judgements now i really don't see a need to have complex acc at all -fox

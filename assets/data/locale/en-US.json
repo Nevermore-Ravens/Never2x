@@ -387,6 +387,26 @@
 			id: 'can_reset_desc',
 			text: "If you're allowed to die and restart by pressing your reset bind."
 		},
+		{
+			id: 'pause_type',
+			text: 'Pause Type'
+		},
+		{
+			id: 'pause_type_desc',
+			text: "Changes how the game determines being able to resume gameplay after pausing."
+		},
+		{
+			id: 'pause_type_Unlimited',
+			text: "Unlimited"
+		},
+		{
+			id: 'pause_type_Limited',
+			text: "Limited"
+		},
+		{
+			id: 'pause_type_Off',
+			text: "Off"
+		},
 
 		// hud
 		{
