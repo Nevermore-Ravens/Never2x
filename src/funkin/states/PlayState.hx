@@ -112,7 +112,9 @@ class PlayState extends FunkinState {
 		Conductor.stop();
 		meta = Meta.load(songID);
 
-		Assets.audio('music/Breakfast.ogg');
+		if (Settings.data.pauseMusic != 'Song Instrumental' && Settings.data.pauseMusic != 'Off') {
+			Assets.audio('music/' + Settings.data.pauseMusic + '.ogg');
+		}
 		Assets.audio('sfx/gameover-start.ogg');
 		Assets.audio('sfx/gameover-loop.ogg');
 

@@ -201,6 +201,7 @@ class InitState extends flixel.FlxState {
 
 		FlxG.sound.volume = FlxG.save.data.volume ?? 1.0;
 		FlxG.sound.muted = FlxG.save.data.muted ?? false;
+		Conductor.volume = Settings.data.musicVolume;
 		//FlxG.sound.volumeHandler(FlxG.sound.muted ? 0 : FlxG.sound.volume);
 		//FlxG.game.soundTray.updateWithSettings();
 
