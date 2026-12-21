@@ -223,7 +223,7 @@ class FreeplayState extends FunkinState {
 		final diff:String = Difficulty.format(curDiffName);
 		// final path:String = 'songs/$songID/${Song.getFile(songID, diff)}';
 		// if (Paths.exists(path)) {
-		if (Song.exists("songs/" + songID, diff)) {
+		if (Chart.exists("songs/" + songID + '/' + diff)) {
 			WeekData.current = songList[curSelected].weekIdx;
 			PlayState.songID = songID;
 			Difficulty.list = curDiffs;

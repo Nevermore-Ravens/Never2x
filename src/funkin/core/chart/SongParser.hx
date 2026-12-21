@@ -7,9 +7,7 @@ import haxe.Json;
 import nevermore.Nevermore;
 import nevermore.core.Assets;
 import nevermore.core.Chart;
-import nevermore.core.BaseParser;
-//import nevermore.core.timing.ScrollVelocity;
-import nevermore.core.Song;
+import nevermore.core.ChartParser;
 import moonchart.backend.FormatData;
 import moonchart.formats.*;
 import moonchart.formats.fnf.*;
@@ -27,16 +25,16 @@ import funkin.core.Addons;
 // notice how v-slice takes up like a third of this entire class
 //
 // this is fucking stupid but whatever
-class SongParser extends BaseParser {
+class SongParser extends ChartParser {
 	static var extensions:Array<String> = ['json', 'sm', 'ssc', 'osu', 'qua', 'chart'];
 
-	override function exists(path:String, ?diff:String):Bool {
-		return findInFolder(path, diff) != ""; // returns an empty string if it screwed up
+	override function exists(path:String):Bool {
+		return findInFolder(path) != ""; // returns an empty string if it screwed up
 	}
 
-	override function load(path:String, ?diff:String):Chart {
-		var result:Chart = Song.dummyData();
-		var file:String = findInFolder(path, diff);
+	override function load(path:String, ?_):Chart {
+		var result:Chart = Chart.dummyData();
+		var file:String = findInFolder(path);
 
 		if (file == "") return result;
 		var path:Path = new Path(file);
@@ -107,7 +105,7 @@ class SongParser extends BaseParser {
 				} else {
 					var meta = Json.parse(File.getContent(path.dir + '/vslice-meta.json'));
 					var vslice = new FNFVSlice(cast json, cast meta);
-					vslice.diffs = [Util.format(diff)];
+					vslice.diffs = [Util.format(path.file)];
 
 					fnf.fromFormat(vslice);
 					addBPMChanges(vslice.getChartMeta());
@@ -179,25 +177,42 @@ class SongParser extends BaseParser {
 		return result;
 	}
 
-	static function findInFolder(folder:String, diff:String) {
+	// if we're given a general path without an extension,
+	// assume the file can be multiple chart formats
+	//
+	// if the path given *does* have a file extension, just
+	// just try to find that exact file path
+	static function findInFolder(asset:String) {
 		var directories:Array<String> = ['assets'];
 		for (addon in Addons.list) {
 			if (!addon.enabled) continue;
 			directories.push('addons/${addon.directory}');
 		}
 
+		var relativePath:Path = new Path(asset);
+		var direct:Bool = relativePath.ext.length != 0;
+
 		for (directory in directories) {
-			var currentFolder:String = directory + '/' + folder;
-			if (!FileSystem.exists(currentFolder)) continue;
+			//path = 'songs/ID/file.sm'
+			if (direct) {
+				var fullPath:String = directory + '/' + relativePath.toString();
+				if (!FileSystem.exists(fullPath)) continue;
+				return fullPath;
 
-			for (file in FileSystem.readDirectory(currentFolder)) {
-				var path = new Path('$currentFolder/$file');
+			//path = 'songs/ID/file'
+			} else {
+				var folderPath:String = directory + '/' + relativePath.dir;
+				if (!FileSystem.exists(folderPath)) continue;
 
-				if (!extensions.contains(path.ext)) continue;
-				if (path.file != Util.format(diff)) continue;
+				var wantedDiff:String = relativePath.file;
+				for (file in FileSystem.readDirectory(folderPath)) {
+					if (!extensions.contains(Path.extension(file))) continue;
 
-				// this is probably the file we're looking for
-				return path.toString();
+					var currentDiff:String = Path.withoutExtension(file);
+					if (currentDiff != Util.format(wantedDiff)) continue;
+
+					return folderPath + '/' + file;
+				}
 			}
 		}
 

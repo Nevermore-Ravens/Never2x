@@ -69,7 +69,7 @@ class CalibrateOffsetState extends FunkinState {
 
 	var songID:String = 'Sync Test';
 	function load():Void {
-		var song:Chart = Song.load('music', 'Test');
+		var song:Chart = Chart.fromFile('music/Test.sm');
 
 		Conductor.inst = Util.makeSound(Assets.audio('music/Test.ogg'));
 		Conductor.inst.onComplete = finish;

@@ -340,7 +340,7 @@ class PlayState extends FunkinState {
 	}
 
 	function load() {
-		chart = Song.load('songs/$songID', Difficulty.current);
+		chart = Chart.fromFile('songs/$songID' + '/' + Difficulty.current);
 		stats.songName = chart.title;
 		stats.difficulty = Difficulty.current;
 

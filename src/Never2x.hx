@@ -13,6 +13,7 @@ import funkin.core.chart.*;
 import nevermore.core.Judgement;
 import funkin.states.*;
 import funkin.core.*;
+import nevermore.core.Conductor;
 import nevermore.core.HitWindows;
 import funkin.ui.Alphabet;
 
@@ -160,7 +161,7 @@ class InitState extends flixel.FlxState {
 			}
 		]);
 
-		nevermore.core.Song.parser = new SongParser();
+		nevermore.core.Chart.parser = new SongParser();
 		nevermore.Nevermore.init({
 			judgements: 'Never2x',
 			// vv these are custom and modified by n2x itself
