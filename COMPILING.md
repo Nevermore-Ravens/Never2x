@@ -4,7 +4,7 @@ Web is also not supported specifically because of websites that try to steal mod
 
 # Dependencies
 * Haxe 4.3 (at least, everything after that should still work)
-* Lime ([commit b39477133e7c1eff7f83d5414fecc5143560f02e](https://github.com/openfl/lime/commit/b39477133e7c1eff7f83d5414fecc5143560f02e))
+* Lime 8.4.0
 * [HaxeFlixel](https://github.com/Nevermore-Ravens/flixel)
 * HaxeFlixel Addons 4.0.2
 * [Nevermore](https://github.com/Nevermore-Ravens/Nevermore)
