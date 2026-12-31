@@ -49,6 +49,7 @@
 
 	<!-- libraries -->
 	<haxelib name="nevermore" />
+	<haxelib name="lime" version="8.4.0"/>
 	<haxelib name="openfl" version="9.5.0" />
 	<haxelib name="flixel" version="git" />
 	<haxelib name="flixel-addons" version="4.0.2"/>
